@@ -3,7 +3,7 @@
    1. PRODUCT DATA FROM BACKEND
 ========================================= */
 
-const API_URL = "http://localhost:8081/api/products";
+const API_URL = "https://shopease-product-service-dldn.onrender.com/api/products";
 
 let products = [];
 
@@ -186,7 +186,7 @@ async function addToCart(productId) {
     try {
 
         // First, add the product to the backend cart
-        const response = await fetch("http://localhost:8083/api/cart", {
+        const response = await fetch("https://ecommerce-microservices-t50w.onrender.com/api/cart", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

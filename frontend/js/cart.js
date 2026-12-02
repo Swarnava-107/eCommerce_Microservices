@@ -192,7 +192,7 @@ async function increaseQuantity(productId) {
         const newQuantity = item.quantity + 1;
 
         const response = await fetch(
-            `http://localhost:8083/api/cart/items/${productId}?quantity=${newQuantity}`,
+            `https://ecommerce-microservices-t50w.onrender.com/api/cart/items/${productId}?quantity=${newQuantity}`,
             {
                 method: "PUT",
                 headers: {
@@ -242,7 +242,7 @@ async function decreaseQuantity(productId) {
         const newQuantity = item.quantity - 1;
 
         const response = await fetch(
-            `http://localhost:8083/api/cart/items/${productId}?quantity=${newQuantity}`,
+            `https://ecommerce-microservices-t50w.onrender.com/api/cart/items/${productId}`,
             {
                 method: "PUT",
                 headers: {
@@ -428,7 +428,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 checkoutButton.textContent = "Processing...";
 
                 const response = await fetch(
-                    "http://localhost:8083/api/orders",
+                    "https://ecommerce-microservices-t50w.onrender.com/api/orders",
                     {
                         method: "POST",
                         headers: {
@@ -480,7 +480,7 @@ async function loadCartFromBackend() {
 
         // Fetch the backend cart
         const cartResponse = await fetch(
-            "http://localhost:8083/api/cart",
+            "https://ecommerce-microservices-t50w.onrender.com/api/cart",
             {
                 headers: {
                     "X-USER-ID": "1"
@@ -496,7 +496,7 @@ async function loadCartFromBackend() {
 
         // Fetch product details
         const productResponse = await fetch(
-            "http://localhost:8081/api/products"
+            "https://shopease-product-service-dldn.onrender.com/api/products"
         );
 
         if (!productResponse.ok) {
