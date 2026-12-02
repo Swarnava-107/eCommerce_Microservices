@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:63342")
 @RestController
 @RequestMapping("/api/cart")
 @RequiredArgsConstructor
@@ -27,10 +28,32 @@ public class CartController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @DeleteMapping("/items/{id}")
+
+    @PutMapping("/items/{productId}")
+    public ResponseEntity<String> updateCartQuantity(
+            @RequestHeader("X-USER-ID") String userId,
+            @PathVariable("productId") String productId,
+            @RequestParam Integer quantity) {
+
+        boolean updated = cartService.updateCartQuantity(
+                userId,
+                productId,
+                quantity
+        );
+
+        if (!updated) {
+            return ResponseEntity.badRequest()
+                    .body("Invalid quantity, product unavailable, or insufficient stock");
+        }
+
+        return ResponseEntity.ok("Cart quantity updated successfully");
+    }
+
+
+    @DeleteMapping("/items/{productId}")
     public ResponseEntity<Void> removeFromCart(
             @RequestHeader ("X-USER-ID") String userId,
-            @PathVariable String productId
+            @PathVariable("productId") String productId
     ){
         boolean deleted = cartService.deleteItemFromCart(userId, productId);
         return deleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();

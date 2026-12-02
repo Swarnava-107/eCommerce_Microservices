@@ -28,7 +28,29 @@ public class ProductService {
         return productRepository.findByActiveTrue().stream()
                 .map(this::mapToProductResponse)
                 .collect(Collectors.toList());
+    }
 
+    public Optional<ProductResponse> getProductById(Long id) {
+        return productRepository.findById(id)
+                .filter(Product::getActive)
+                .map(this::mapToProductResponse);
+    }
+
+    public boolean reduceStock(Long productId, Integer quantity) {
+
+        return productRepository.findById(productId)
+                .filter(Product::getActive)
+                .filter(product ->
+                        product.getProductStockQuantity() >= quantity)
+                .map(product -> {
+                    product.setProductStockQuantity(
+                            product.getProductStockQuantity() - quantity
+                    );
+
+                    productRepository.save(product);
+                    return true;
+                })
+                .orElse(false);
     }
 
     public Optional<ProductResponse> updateProduct(Long id, ProductRequest productRequest) {

@@ -80,6 +80,8 @@ public class UserService {
             address.setCountry(userRequest.getAddress().getCountry());
             address.setStreet(userRequest.getAddress().getStreet());
             address.setZipCode(userRequest.getAddress().getZipCode());
+
+            user.setAddress(address);
         }
     }
 }
