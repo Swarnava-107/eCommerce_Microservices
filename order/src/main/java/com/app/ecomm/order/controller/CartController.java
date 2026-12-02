@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@CrossOrigin(origins = "http://localhost:63342")
+@CrossOrigin(origins = "https://ecommerce-microservices-p566.netlify.app")
 @RestController
 @RequestMapping("/api/cart")
 @RequiredArgsConstructor
