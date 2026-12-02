@@ -218,10 +218,10 @@ async function increaseQuantity(productId) {
 
 
 
+
 /* =========================================
    7. DECREASE QUANTITY
 ========================================= */
-
 
 async function decreaseQuantity(productId) {
 
@@ -242,7 +242,7 @@ async function decreaseQuantity(productId) {
         const newQuantity = item.quantity - 1;
 
         const response = await fetch(
-            `https://ecommerce-microservices-t50w.onrender.com/api/cart/items/${productId}`,
+            `https://ecommerce-microservices-t50w.onrender.com/api/cart/items/${productId}?quantity=${newQuantity}`,
             {
                 method: "PUT",
                 headers: {
@@ -268,6 +268,7 @@ async function decreaseQuantity(productId) {
 
 
 
+
 /* =========================================
    8. REMOVE PRODUCT
 ========================================= */
@@ -278,7 +279,7 @@ async function removeItem(productId) {
     try {
 
         const response = await fetch(
-            `http://localhost:8083/api/cart/items/${productId}`,
+            `https://ecommerce-microservices-t50w.onrender.com/api/cart/items/${productId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -509,7 +510,7 @@ async function loadCartFromBackend() {
         cart = backendCart.map(item => {
 
             const product = products.find(
-                p => p.id === item.productId
+                p => Number(p.id) === Number(item.productId)
             );
 
             return {
